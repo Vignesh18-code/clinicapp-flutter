@@ -13,7 +13,6 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   String _fullName = '';
-  String _email = '';
   int _totalPoints = 0;
 
   @override
@@ -24,13 +23,11 @@ class _HomeScreenState extends State<HomeScreen> {
 
   Future<void> _loadUserData() async {
     final name = await StorageService.getFullName();
-    final email = await StorageService.getEmail();
     final points = await StorageService.getTotalPoints();
 
     if (mounted) {
       setState(() {
         _fullName = name ?? 'User';
-        _email = email ?? '';
         _totalPoints = points;
       });
     }
