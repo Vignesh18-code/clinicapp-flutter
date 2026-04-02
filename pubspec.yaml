@@ -1,5 +1,5 @@
 name: ant
-description: "A new Flutter project."
+description: "Body Perfect Clinic App"
 publish_to: 'none'
 
 version: 1.0.0+1
@@ -12,6 +12,19 @@ dependencies:
     sdk: flutter
   cupertino_icons: ^1.0.8
 
+  # ── API & Network ─────────────────────────
+  http: ^1.2.1                    # HTTP calls to backend
+  connectivity_plus: ^6.0.3       # Check internet connection
+
+  # ── Local Storage ─────────────────────────
+  shared_preferences: ^2.2.3      # Store tokens, user info
+  flutter_secure_storage: ^9.2.2  # Encrypted storage for tokens
+
+  # ── UI Components ─────────────────────────
+  pin_code_fields: ^8.0.1         # OTP 6-digit input boxes
+  shimmer: ^3.0.0                 # Loading skeleton effect
+  fluttertoast: ^8.2.8            # Toast messages
+
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -20,6 +33,5 @@ dev_dependencies:
 flutter:
   uses-material-design: true
 
-  # Add your assets here
   assets:
     - assets/images/

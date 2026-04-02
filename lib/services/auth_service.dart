@@ -1,0 +1,96 @@
+import '../config/api_config.dart';
+import '../models/api_response.dart';
+import '../models/login_response.dart';
+import 'api_service.dart';
+import 'storage_service.dart';
+
+class AuthService {
+
+  // ── Register ─────────────────────────────────────
+  static Future<ApiResponse> register({
+    required String fullName,
+    required String phone,
+    required String email,
+    required String password,
+    required String preferredTreatment,
+  }) async {
+    final result = await ApiService.post(ApiConfig.register, {
+      'fullName': fullName,
+      'phone': phone,
+      'email': email,
+      'password': password,
+      'preferredTreatment': preferredTreatment,
+    });
+
+    return ApiResponse(
+      success: result['success'] ?? false,
+      message: result['message'] ?? 'Something went wrong',
+    );
+  }
+
+  // ── Verify OTP ───────────────────────────────────
+  static Future<ApiResponse<LoginResponse>> verifyOtp({
+    required String email,
+    required String otp,
+  }) async {
+    final result = await ApiService.post(ApiConfig.verifyOtp, {
+      'email': email,
+      'otp': otp,
+    });
+
+    return ApiResponse(
+      success: result['success'] ?? false,
+      message: result['message'] ?? 'Something went wrong',
+      data: result['data'] != null
+          ? LoginResponse.fromJson(result['data'])
+          : null,
+    );
+  }
+
+  // ── Resend OTP ───────────────────────────────────
+  static Future<ApiResponse> resendOtp(String email) async {
+    final result = await ApiService.post(
+      '${ApiConfig.resendOtp}?email=$email',
+      {},
+    );
+
+    return ApiResponse(
+      success: result['success'] ?? false,
+      message: result['message'] ?? 'Something went wrong',
+    );
+  }
+
+  // ── Login ────────────────────────────────────────
+  static Future<ApiResponse<LoginResponse>> login({
+    required String email,
+    required String password,
+  }) async {
+    final result = await ApiService.post(ApiConfig.login, {
+      'email': email,
+      'password': password,
+    });
+
+    return ApiResponse(
+      success: result['success'] ?? false,
+      message: result['message'] ?? 'Something went wrong',
+      data: result['data'] != null
+          ? LoginResponse.fromJson(result['data'])
+          : null,
+    );
+  }
+
+  // ── Save login data & go to home ─────────────────
+  static Future<void> handleLoginSuccess(LoginResponse data) async {
+    await StorageService.saveLoginData(data);
+  }
+
+  // ── Logout ───────────────────────────────────────
+  static Future<void> logout() async {
+    await StorageService.clearAll();
+  }
+
+  // ── Check auto-login ─────────────────────────────
+  static Future<bool> isLoggedIn() async {
+    return await StorageService.isLoggedIn();
+  }
+}

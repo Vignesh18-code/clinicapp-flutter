@@ -3,7 +3,7 @@ import 'dart:async';
 import '../../widgets/app_background.dart';
 import '../../widgets/app_button.dart';
 import '../auth/registration_screen.dart';
-
+import '../auth/login_screen.dart';
 class OnboardingScreen extends StatefulWidget {
   const OnboardingScreen({super.key});
 
@@ -411,7 +411,12 @@ class _OnboardingScreenState extends State<OnboardingScreen>
     return Center(
       child: TextButton(
         onPressed: () {
-          // Navigate to login
+          Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (context) => const LoginScreen(),  // ← Go to Login!
+          ),
+        );
         },
         style: TextButton.styleFrom(
           padding: const EdgeInsets.symmetric(
