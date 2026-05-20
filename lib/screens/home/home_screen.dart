@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../services/auth_service.dart';
 import '../../services/storage_service.dart';
 import '../../widgets/app_colors.dart';
+import '../profile/profile_screen.dart';
 import '../splash/splash_screen.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -326,6 +327,7 @@ class _HomeScreenState extends State<HomeScreen> {
               'Book\nAppointment',
               const Color(0xFFE3F2FD),
               const Color(0xFF2196F3),
+              () {},
             ),
             const SizedBox(width: 12),
             _buildActionCard(
@@ -333,6 +335,7 @@ class _HomeScreenState extends State<HomeScreen> {
               'My\nAppointments',
               const Color(0xFFF3E5F5),
               const Color(0xFF9C27B0),
+              () {},
             ),
             const SizedBox(width: 12),
             _buildActionCard(
@@ -340,6 +343,12 @@ class _HomeScreenState extends State<HomeScreen> {
               'My\nProfile',
               const Color(0xFFE8F5E9),
               const Color(0xFF4CAF50),
+              () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (_) => const ProfileScreen()),
+                );
+              },
             ),
           ],
         ),
@@ -352,12 +361,11 @@ class _HomeScreenState extends State<HomeScreen> {
     String label,
     Color bgColor,
     Color iconColor,
+    VoidCallback onTap,
   ) {
     return Expanded(
       child: GestureDetector(
-        onTap: () {
-          // TODO: Navigate to respective screens
-        },
+        onTap: onTap,
         child: Container(
           padding: const EdgeInsets.all(20),
           decoration: BoxDecoration(

@@ -79,6 +79,36 @@ class AuthService {
     );
   }
 
+  // ── Forgot Password (send OTP) ────────────────────
+  static Future<ApiResponse> forgotPassword(String email) async {
+    final result = await ApiService.post(ApiConfig.forgotPassword, {
+      'email': email,
+    });
+
+    return ApiResponse(
+      success: result['success'] ?? false,
+      message: result['message'] ?? 'Something went wrong',
+    );
+  }
+
+  // ── Reset Password (verify OTP + new password) ──
+  static Future<ApiResponse> resetPassword({
+    required String email,
+    required String otp,
+    required String newPassword,
+  }) async {
+    final result = await ApiService.post(ApiConfig.resetPassword, {
+      'email': email,
+      'otp': otp,
+      'newPassword': newPassword,
+    });
+
+    return ApiResponse(
+      success: result['success'] ?? false,
+      message: result['message'] ?? 'Something went wrong',
+    );
+  }
+
   // ── Save login data & go to home ─────────────────
   static Future<void> handleLoginSuccess(LoginResponse data) async {
     await StorageService.saveLoginData(data);

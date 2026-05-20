@@ -24,6 +24,10 @@ class ApiConfig {
   static String get login       => '$baseUrl/api/auth/login';
   static String get refresh     => '$baseUrl/api/auth/refresh';
 
+  // ── Forgot Password Endpoints ──────────────────────
+  static String get forgotPassword => '$baseUrl/api/auth/forgot-password';
+  static String get resetPassword  => '$baseUrl/api/auth/reset-password';
+
   // ── Future Endpoints ──────────────────────────────
   // static String get profile     => '$baseUrl/api/profile';
   // static String get appointments => '$baseUrl/api/appointments';
